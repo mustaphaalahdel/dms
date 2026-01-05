@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_container_path_search" model="ir.ui.view">
+        <field name="name">container_path.search</field>
+        <field name="model">container.path</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="[('name', 'ilike', self)]" />
+                <field name="desc" filter_domain="[('desc', 'ilike', self)]" />
+                <filter
+                    string="All"
+                    name="all"
+                    domain="['|', ('active', '=', False), ('active', '=', True)]"
+                />
+                <separator />
+                <filter
+                    string="Archived"
+                    name="filter_active"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="view_container_path_tree" model="ir.ui.view">
+        <field name="name">container_path.tree</field>
+        <field name="model">container.path</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"  />
+                <field
+                    name="tag_ids"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                >
+            </field> 
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_container_path_form" model="ir.ui.view">
+        <field name="name">container_path.form</field>
+        <field name="model">container.path</field>
+        <field name="arch" type="xml">
+            <form string="Container Path">
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" />
+                        <h2>
+                            <field name="name" placeholder="Archive / Drawer / ..." />
+                        </h2>
+                    </div>
+
+                    <br />
+                    <label for="desc" class="oe_edit_only" />
+                    <field name="desc" id="desc" placeholder="Description ..." />
+
+                    <notebook>
+                        <page string="Tags">
+
+                            <field 
+                                name="tag_ids"
+                                context="{'default_container_path_id': id}"
+                            >
+                                <tree editable="bottom">
+                                    <field name="name" />
+                                    <field name="parent_id" />
+                                    <!-- <field name="container_path_id" readonly="1" /> -->
+                                    <field name="color" widget="color_picker" />
+                                </tree>
+                            </field>
+                            
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dms_container_path" model="ir.actions.act_window">
+        <field name="name">Container Path</field>
+        <field name="res_model">container.path</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click to create a new container path.
+            </p>
+            <p>
+                Container-Path are used to arrange Tags.
+            </p>
+        </field>
+    </record>
+
+</odoo>

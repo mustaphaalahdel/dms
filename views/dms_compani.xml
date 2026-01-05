@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_compani_search" model="ir.ui.view">
+        <field name="name">compani.search</field>
+        <field name="model">dms.compani</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="[('name', 'ilike', self)]" />
+                <field name="desc" filter_domain="[('desc', 'ilike', self)]" />
+                <filter
+                    string="All"
+                    name="all"
+                    domain="['|', ('active', '=', False), ('active', '=', True)]"
+                />
+                <separator />
+                <filter
+                    string="Effective"
+                    name="filter_effective"
+                    domain="['|', ('expire_date', '&gt;', current_date), ('expire_date', '=', False)]"
+                />
+                <filter
+                    string="Finished"
+                    name="filter_finished"
+                    domain="[('expire_date', '&lt;=', current_date)]"
+                />
+                <separator />
+                <filter
+                    string="Archived"
+                    name="filter_active"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="view_compani_tree" model="ir.ui.view">
+        <field name="name">compani.tree</field>
+        <field name="model">dms.compani</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"  />
+                <field name="founding_date" />
+                <field name="expire_date" />
+                <field name="compani_state" />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_compani_form" model="ir.ui.view">
+        <field name="name">compani.form</field>
+        <field name="model">dms.compani</field>
+        <field name="arch" type="xml">
+            <form string="Compani">
+                <sheet>
+
+                    <field
+                        name="image_1920"
+                        widget="image"
+                        class="oe_avatar"
+                        nolabel="1"
+                        options="{'image_preview': 'image_128'}"
+                    />
+
+                    <field
+                        name="qr_code"
+                        widget='image'
+                        class="oe_avatar qr_code"
+                        nolabel="1"
+                        options="{'image_preview': 'image_128'}" />
+
+
+                    <div class="oe_title">
+                        <label for="symbol" class="oe_edit_only" />
+                        <h2>
+                            <field name="symbol" placeholder="Number ..." />
+                        </h2>
+
+                        <label for="name" class="oe_edit_only" />
+                        <h2>
+                            <field name="name" placeholder="Compani ..." />
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="founding_date" />
+                        </group>
+                        <group>
+                            <field name="expire_date" />
+                            <field name="compani_state" />
+                        </group>
+                    </group>
+
+                    <!-- <div class="oe_title">
+                        <label for="compani_state" class="oe_edit_only" />
+                        <h3>
+                            
+                        </h3>
+                    </div> -->
+
+
+                    <br />
+                    <label for="desc" class="oe_edit_only" />
+                    <field name="desc" id="desc" placeholder="Description ..." />
+
+                    <notebook>
+                        <page name="directories" string="Directories">
+                            <field name="directory_ids" />
+                        </page>
+                    </notebook>
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dms_compani" model="ir.actions.act_window">
+        <field name="name">Companis</field>
+        <field name="res_model">dms.compani</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click to create a new Compani.
+            </p>
+            <p>
+                Companis are used to arrange Tags.
+            </p>
+        </field>
+    </record>
+
+</odoo>

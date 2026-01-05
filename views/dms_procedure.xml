@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_procedure_search" model="ir.ui.view">
+        <field name="name">procedure.search</field>
+        <field name="model">dms.procedure</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="[('name', 'ilike', self)]" />
+                <field name="desc" filter_domain="[('desc', 'ilike', self)]" />
+                <filter
+                    string="All"
+                    name="all"
+                    domain="['|', ('active', '=', False), ('active', '=', True)]"
+                />
+                <separator />
+                <filter
+                    string="Archived"
+                    name="filter_active"
+                    domain="[('active', '=', False)]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="view_procedure_tree" model="ir.ui.view">
+        <field name="name">procedure.tree</field>
+        <field name="model">dms.procedure</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"  />
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_procedure_form" model="ir.ui.view">
+        <field name="name">procedure.form</field>
+        <field name="model">dms.procedure</field>
+        <field name="arch" type="xml">
+            <form string="Procedure">
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only" />
+                        <h2>
+                            <field name="name" placeholder="Procedure ..." />
+                        </h2>
+                    </div>
+
+                    <br />
+                    <label for="desc" class="oe_edit_only" />
+                    <field name="desc" id="desc" placeholder="Description ..." />
+
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" />
+                    <field name="activity_ids" />
+                    <field name="message_ids" />
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_dms_procedure" model="ir.actions.act_window">
+        <field name="name">Procedures</field>
+        <field name="res_model">dms.procedure</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Click to create a new Procedure.
+            </p>
+            <p>
+                Procedures are used to arrange Tags.
+            </p>
+        </field>
+    </record>
+
+</odoo>

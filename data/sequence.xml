@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="file_sequence" model="ir.sequence">
+            <field name="name">File Seq.</field>
+            <field name="code">file_seq</field>
+            <field name="prefix">DOC</field>
+            <field name="padding">7</field>
+        </record>
+    </data>
+</odoo>
